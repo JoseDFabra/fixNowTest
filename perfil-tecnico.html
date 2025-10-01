@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perfil de técnico certificado - FixNow">
+    <title>Carlos Ruiz - Técnico en Computadores | FixNow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --primary-light: #3b82f6;
+            --secondary: #0ea5e9; --accent: #f97316; --accent-dark: #ea580c;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 1000; transition: all 0.3s; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; position: relative; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: var(--gray-900); text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .back-btn { display: flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .back-btn:hover { color: var(--accent); }
+        .main-content { padding-top: 100px; min-height: 100vh; background: var(--gray-50); }
+        .profile-header { background: white; padding: 40px 0; border-bottom: 1px solid var(--gray-200); }
+        .profile-content { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 40px 0; }
+        .profile-sidebar { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); height: fit-content; }
+        .profile-main { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .technician-avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 48px; margin: 0 auto 20px; }
+        .technician-name { font-size: 28px; font-weight: 700; color: var(--gray-900); text-align: center; margin-bottom: 10px; }
+        .technician-specialty { font-size: 16px; color: var(--accent); font-weight: 600; text-align: center; margin-bottom: 20px; }
+        .technician-rating { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .stars { color: var(--accent); font-size: 20px; }
+        .rating-text { font-size: 16px; color: var(--gray-600); }
+        .verified-badge { background: var(--success); color: white; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 20px; }
+        .online-status { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 30px; }
+        .online-indicator { width: 12px; height: 12px; background: var(--success); border-radius: 50%; }
+        .status-text { font-size: 14px; color: var(--gray-600); }
+        .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .stat-item { text-align: center; padding: 15px; background: var(--gray-50); border-radius: 12px; }
+        .stat-number { font-size: 20px; font-weight: 700; color: var(--gray-900); }
+        .stat-label { font-size: 12px; color: var(--gray-600); }
+        .technician-location { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: var(--gray-600); margin-bottom: 30px; }
+        .contact-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-bottom: 15px; }
+        .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,0.3); }
+        .secondary-btn { width: 100%; padding: 12px; background: white; color: var(--primary); border: 2px solid var(--primary); border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .secondary-btn:hover { background: var(--primary); color: white; }
+        .section-title { font-size: 24px; font-weight: 700; color: var(--gray-900); margin-bottom: 20px; }
+        .section-content { margin-bottom: 40px; }
+        .description { font-size: 16px; color: var(--gray-600); line-height: 1.7; margin-bottom: 30px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .service-item { background: var(--gray-50); padding: 15px; border-radius: 12px; text-align: center; }
+        .service-icon { font-size: 24px; margin-bottom: 8px; }
+        .service-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+        .service-price { font-size: 12px; color: var(--accent); font-weight: 600; }
+        .certifications { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .cert-badge { background: var(--primary); color: white; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .reviews-section { margin-top: 40px; }
+        .review-card { background: var(--gray-50); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .review-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .reviewer-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .reviewer-info h4 { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+        .reviewer-info p { font-size: 12px; color: var(--gray-600); }
+        .review-rating { color: var(--accent); font-size: 14px; }
+        .review-text { font-size: 14px; color: var(--gray-700); line-height: 1.6; }
+        .review-date { font-size: 12px; color: var(--gray-500); margin-top: 10px; }
+        .availability { background: var(--gray-50); padding: 20px; border-radius: 15px; margin-bottom: 30px; }
+        .availability-title { font-size: 18px; font-weight: 600; color: var(--gray-900); margin-bottom: 15px; }
+        .availability-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+        .day-item { text-align: center; padding: 10px; background: white; border-radius: 8px; }
+        .day-name { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 5px; }
+        .day-status { font-size: 10px; color: var(--success); font-weight: 600; }
+        .day-status.unavailable { color: var(--gray-400); }
+        @media (max-width: 768px) {
+            .profile-content { grid-template-columns: 1fr; gap: 20px; }
+            .profile-sidebar, .profile-main { padding: 20px; }
+            .technician-avatar { width: 80px; height: 80px; font-size: 32px; }
+            .technician-name { font-size: 24px; }
+            .services-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .availability-grid { grid-template-columns: repeat(4, 1fr); }
+            .main-content { padding-top: 80px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .profile-sidebar, .profile-main { padding: 15px; }
+            .technician-name { font-size: 20px; }
+            .section-title { font-size: 20px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .availability-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🦫</span>
+                    <span class="logo-text">FixNow</span>
+                </a>
+                <a href="buscar-tecnicos.html" class="back-btn">
+                    ← Volver a Resultados
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="profile-header">
+            <div class="container">
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="technician-avatar">CR</div>
+                        <h1 class="technician-name">Carlos Ruiz</h1>
+                        <div class="technician-specialty">Especialista en Computadores</div>
+                        <div class="technician-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.9 (127 reseñas)</span>
+                        </div>
+                        <div class="verified-badge">✓ Técnico Verificado</div>
+                        <div class="online-status">
+                            <div class="online-indicator"></div>
+                            <span class="status-text">Disponible ahora</span>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">127</div>
+                                <div class="stat-label">Servicios</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">2.1km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Éxito</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">
+                            📍 Chapinero, Bogotá
+                        </div>
+                        <button class="contact-btn" onclick="openContactModal()">
+                            💬 Contactar Ahora
+                        </button>
+                        <button class="secondary-btn" onclick="openServiceModal()">
+                            📋 Solicitar Servicio
+                        </button>
+                    </div>
+
+                    <div class="profile-main">
+                        <div class="section-content">
+                            <h2 class="section-title">Sobre Carlos</h2>
+                            <div class="description">
+                                Especialista certificado en reparación de laptops y computadores de escritorio con más de 5 años de experiencia. 
+                                Me especializo en todas las marcas principales como Dell, HP, Lenovo, Asus, Acer y Apple. 
+                                Ofrezco servicios de diagnóstico, reparación de hardware, cambio de componentes, 
+                                instalación de software y recuperación de datos.
+                                <br><br>
+                                Mi enfoque es proporcionar un servicio rápido, confiable y con garantía incluida. 
+                                Trabajo tanto a domicilio como en mi taller equipado con herramientas profesionales.
+                            </div>
+                        </div>
+
+                        <div class="section-content">
+                            <h2 class="section-title">Servicios Ofrecidos</h2>
+                            <div class="services-grid">
+                                <div class="service-item">
+                                    <div class="service-icon">💻</div>
+                                    <div class="service-name">Reparación Laptop</div>
+                                    <div class="service-price">Desde $45,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">🖥️</div>
+                                    <div class="service-name">Reparación PC</div>
+                                    <div class="service-price">Desde $40,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">🖥️</div>
+                                    <div class="service-name">Cambio Pantalla</div>
+                                    <div class="service-price">Desde $80,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">⌨️</div>
+                                    <div class="service-name">Cambio Teclado</div>
+                                    <div class="service-price">Desde $60,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">💾</div>
+                                    <div class="service-name">Recuperación Datos</div>
+                                    <div class="service-price">Desde $100,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">🔧</div>
+                                    <div class="service-name">Mantenimiento</div>
+                                    <div class="service-price">Desde $30,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">⚡</div>
+                                    <div class="service-name">Reparación Placa</div>
+                                    <div class="service-price">Desde $120,000</div>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-icon">🖱️</div>
+                                    <div class="service-name">Instalación SW</div>
+                                    <div class="service-price">Desde $25,000</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-content">
+                            <h2 class="section-title">Certificaciones</h2>
+                            <div class="certifications">
+                                <div class="cert-badge">CompTIA A+</div>
+                                <div class="cert-badge">Microsoft Certified</div>
+                                <div class="cert-badge">Apple Certified</div>
+                                <div class="cert-badge">Dell Certified</div>
+                                <div class="cert-badge">HP Certified</div>
+                            </div>
+                        </div>
+
+                        <div class="section-content">
+                            <h2 class="section-title">Disponibilidad</h2>
+                            <div class="availability">
+                                <div class="availability-title">Horarios de Atención</div>
+                                <div class="availability-grid">
+                                    <div class="day-item">
+                                        <div class="day-name">Lun</div>
+                                        <div class="day-status">8AM-6PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Mar</div>
+                                        <div class="day-status">8AM-6PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Mié</div>
+                                        <div class="day-status">8AM-6PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Jue</div>
+                                        <div class="day-status">8AM-6PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Vie</div>
+                                        <div class="day-status">8AM-6PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Sáb</div>
+                                        <div class="day-status">9AM-2PM</div>
+                                    </div>
+                                    <div class="day-item">
+                                        <div class="day-name">Dom</div>
+                                        <div class="day-status unavailable">Cerrado</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reviews-section">
+                            <h2 class="section-title">Reseñas de Clientes</h2>
+                            
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-avatar">MG</div>
+                                    <div class="reviewer-info">
+                                        <h4>María González</h4>
+                                        <p>Cliente desde hace 2 años</p>
+                                    </div>
+                                    <div class="review-rating">★★★★★</div>
+                                </div>
+                                <div class="review-text">
+                                    "Excelente servicio! Mi laptop estaba completamente dañada y Carlos la dejó como nueva. 
+                                    Muy profesional, puntual y con precios justos. Definitivamente lo recomiendo."
+                                </div>
+                                <div class="review-date">Hace 2 semanas</div>
+                            </div>
+
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-avatar">AL</div>
+                                    <div class="reviewer-info">
+                                        <h4>Andrés López</h4>
+                                        <p>Cliente desde hace 1 año</p>
+                                    </div>
+                                    <div class="review-rating">★★★★★</div>
+                                </div>
+                                <div class="review-text">
+                                    "Carlos es muy conocedor y honesto. Me explicó exactamente qué necesitaba mi computador 
+                                    y me dio varias opciones de presupuesto. El trabajo quedó perfecto."
+                                </div>
+                                <div class="review-date">Hace 1 mes</div>
+                            </div>
+
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-avatar">LR</div>
+                                    <div class="reviewer-info">
+                                        <h4>Laura Rodríguez</h4>
+                                        <p>Cliente desde hace 6 meses</p>
+                                    </div>
+                                    <div class="review-rating">★★★★★</div>
+                                </div>
+                                <div class="review-text">
+                                    "Servicio rápido y eficiente. Cambió la pantalla de mi laptop en menos de 2 horas. 
+                                    Muy limpio y ordenado en su trabajo. Lo volveré a contactar."
+                                </div>
+                                <div class="review-date">Hace 3 semanas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Contacto -->
+    <div id="contactModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 20px; max-width: 500px; width: 90%;">
+            <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px; color: var(--gray-900);">Contactar a Carlos</h3>
+            <p style="margin-bottom: 20px; color: var(--gray-600);">Selecciona cómo quieres contactar al técnico:</p>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <button style="padding: 15px; background: var(--accent); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;" onclick="closeContactModal()">📞 Llamar por Teléfono</button>
+                <button style="padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;" onclick="closeContactModal()">💬 Enviar Mensaje</button>
+                <button style="padding: 15px; background: var(--success); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;" onclick="closeContactModal()">📋 Solicitar Servicio</button>
+            </div>
+            <button style="margin-top: 20px; padding: 10px 20px; background: var(--gray-300); color: var(--gray-700); border: none; border-radius: 8px; cursor: pointer;" onclick="closeContactModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        function openServiceModal() {
+            window.location.href = 'solicitar-servicio.html?tech=1';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // Animación de entrada para las tarjetas
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        const cards = document.querySelectorAll('.service-item, .review-card');
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Log para debug
+        console.log('%c👤 FixNow - Perfil de Técnico', 'color: #1e40af; font-weight: bold; font-size: 16px;');
+        console.log('Perfil de Carlos Ruiz cargado');
+    </script>
+</body>
+</html>

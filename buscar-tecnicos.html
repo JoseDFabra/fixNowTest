@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encuentra técnicos certificados cerca de ti - FixNow">
+    <title>Resultados de Búsqueda | FixNow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --primary-light: #3b82f6;
+            --secondary: #0ea5e9; --accent: #f97316; --accent-dark: #ea580c;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 1000; transition: all 0.3s; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; position: relative; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: var(--gray-900); text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .back-btn { display: flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .back-btn:hover { color: var(--accent); }
+        .main-content { padding-top: 100px; min-height: 100vh; background: var(--gray-50); }
+        .search-header { background: white; padding: 40px 0; border-bottom: 1px solid var(--gray-200); }
+        .search-container { max-width: 700px; margin: 0 auto; }
+        .search-box { display: flex; gap: 10px; background: white; padding: 8px; border-radius: 60px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%; }
+        .search-input { flex: 1; border: none; padding: 18px 28px; font-size: 18px; border-radius: 50px; outline: none; color: var(--gray-800); min-width: 0; }
+        .search-input::placeholder { color: var(--gray-400); }
+        .search-btn { background: linear-gradient(135deg, var(--accent), #ea580c); color: white; border: none; padding: 18px 40px; border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap; flex-shrink: 0; }
+        .search-btn:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(249,115,22,0.4); }
+        .search-info { margin-top: 20px; text-align: center; }
+        .search-query { font-size: 18px; font-weight: 600; color: var(--gray-700); }
+        .search-count { font-size: 14px; color: var(--gray-500); margin-top: 5px; }
+        .filters-section { background: white; padding: 30px 0; border-bottom: 1px solid var(--gray-200); }
+        .filters-container { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; gap: 5px; }
+        .filter-label { font-size: 14px; font-weight: 600; color: var(--gray-700); }
+        .filter-select { padding: 8px 12px; border: 1px solid var(--gray-300); border-radius: 8px; font-size: 14px; background: white; }
+        .results-section { padding: 40px 0; }
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .technician-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; border: 2px solid transparent; position: relative; }
+        .technician-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); border-color: var(--accent); }
+        .technician-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .technician-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px; }
+        .technician-info h3 { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 5px; }
+        .technician-specialty { font-size: 14px; color: var(--accent); font-weight: 600; }
+        .technician-rating { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+        .stars { color: var(--accent); font-size: 16px; }
+        .rating-text { font-size: 14px; color: var(--gray-600); }
+        .technician-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-item { text-align: center; padding: 10px; background: var(--gray-50); border-radius: 10px; }
+        .stat-number { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+        .stat-label { font-size: 12px; color: var(--gray-600); }
+        .technician-description { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
+        .technician-location { display: flex; align-items: center; gap: 5px; font-size: 14px; color: var(--gray-600); margin-bottom: 15px; }
+        .technician-actions { display: flex; gap: 10px; }
+        .btn-primary, .btn-secondary { padding: 12px 24px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,0.3); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; }
+        .verified-badge { position: absolute; top: 15px; right: 15px; background: var(--success); color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .online-indicator { position: absolute; bottom: 15px; right: 15px; width: 12px; height: 12px; background: var(--success); border-radius: 50%; border: 2px solid white; }
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 40px; }
+        .pagination button { padding: 10px 15px; border: 1px solid var(--gray-300); background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .pagination button:hover { background: var(--gray-50); }
+        .pagination button.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .view-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .view-toggle { display: flex; background: var(--gray-100); border-radius: 12px; padding: 4px; }
+        .view-btn { padding: 10px 20px; border: none; background: transparent; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-weight: 600; }
+        .view-btn.active { background: white; color: var(--accent); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .results-count { font-size: 14px; color: var(--gray-600); }
+        .map-container { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .map-header { text-align: center; margin-bottom: 20px; }
+        .map-header h3 { font-size: 24px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+        .map-header p { font-size: 16px; color: var(--gray-600); }
+        .map-placeholder { height: 500px; background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border-radius: 15px; position: relative; overflow: hidden; }
+        .map-mockup { width: 100%; height: 100%; position: relative; background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23cbd5e1" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>'); }
+        .map-marker { position: absolute; cursor: pointer; transition: all 0.3s; }
+        .map-marker:hover { transform: scale(1.1); }
+        .marker-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .marker-tooltip { position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); background: white; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--gray-900); box-shadow: 0 4px 8px rgba(0,0,0,0.1); white-space: nowrap; opacity: 0; transition: opacity 0.3s; }
+        .map-marker:hover .marker-tooltip { opacity: 1; }
+        .service-type-badge { position: absolute; top: 15px; left: 15px; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .service-type-badge.home { background: var(--success); color: white; }
+        .service-type-badge.local { background: var(--primary); color: white; }
+        .service-type-badge.both { background: var(--accent); color: white; }
+        .no-results { text-align: center; padding: 60px 20px; }
+        .no-results-icon { font-size: 64px; margin-bottom: 20px; }
+        .no-results h3 { font-size: 24px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+        .no-results p { font-size: 16px; color: var(--gray-600); margin-bottom: 30px; }
+        .btn-large { padding: 16px 40px; font-size: 17px; }
+        @media (max-width: 768px) {
+            .search-container { padding: 0 15px; }
+            .search-box { flex-direction: column; gap: 15px; padding: 15px; border-radius: 20px; }
+            .search-input { padding: 15px 20px; font-size: 16px; border-radius: 15px; }
+            .search-btn { padding: 15px 30px; font-size: 16px; border-radius: 15px; width: 100%; }
+            .filters-container { flex-direction: column; align-items: stretch; }
+            .filter-group { width: 100%; }
+            .results-grid { grid-template-columns: 1fr; }
+            .technician-stats { grid-template-columns: repeat(3, 1fr); }
+            .technician-actions { flex-direction: column; }
+            .main-content { padding-top: 80px; }
+            .view-controls { flex-direction: column; gap: 15px; align-items: stretch; }
+            .view-toggle { justify-content: center; }
+            .map-placeholder { height: 400px; }
+        }
+        @media (max-width: 480px) {
+            .search-container { padding: 0 10px; }
+            .search-input { padding: 12px 16px; font-size: 14px; }
+            .search-btn { padding: 12px 24px; font-size: 14px; }
+            .technician-stats { grid-template-columns: 1fr; gap: 10px; }
+            .container { padding: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🦫</span>
+                    <span class="logo-text">FixNow</span>
+                </a>
+                <a href="index.html" class="back-btn">
+                    ← Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="search-header">
+            <div class="container">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Ej: Reparar laptop, arreglar lavadora..." id="searchInput" value="Reparar laptop">
+                        <button class="search-btn" id="searchBtn">🔍 Buscar</button>
+                    </div>
+                    <div class="search-info">
+                        <div class="search-query">Resultados para: "Reparar laptop"</div>
+                        <div class="search-count">12 técnicos encontrados en Bogotá</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label class="filter-label">Ubicación</label>
+                        <select class="filter-select" id="locationFilter">
+                            <option value="bogota">Bogotá</option>
+                            <option value="medellin">Medellín</option>
+                            <option value="cali">Cali</option>
+                            <option value="barranquilla">Barranquilla</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Especialidad</label>
+                        <select class="filter-select" id="specialtyFilter">
+                            <option value="all">Todas</option>
+                            <option value="computers">Computadores</option>
+                            <option value="phones">Celulares</option>
+                            <option value="tv">Televisores</option>
+                            <option value="appliances">Electrodomésticos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Ordenar por</label>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="rating">Mejor Valorados</option>
+                            <option value="distance">Más Cercanos</option>
+                            <option value="price">Menor Precio</option>
+                            <option value="availability">Disponibilidad</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Precio</label>
+                        <select class="filter-select" id="priceFilter">
+                            <option value="all">Cualquier precio</option>
+                            <option value="low">$0 - $50,000</option>
+                            <option value="medium">$50,000 - $100,000</option>
+                            <option value="high">$100,000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Tipo de Servicio</label>
+                        <select class="filter-select" id="serviceTypeFilter">
+                            <option value="all">Todos</option>
+                            <option value="home">A Domicilio</option>
+                            <option value="local">Solo Local</option>
+                            <option value="both">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="container">
+                <div class="view-controls">
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="list">📋 Lista</button>
+                        <button class="view-btn" data-view="map">🗺️ Mapa</button>
+                    </div>
+                    <div class="results-count">
+                        <span id="resultsCount">12 técnicos encontrados</span>
+                    </div>
+                </div>
+                
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Técnico 1 -->
+                    <div class="technician-card" data-service-type="both">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge both">🏠 A Domicilio + Local</div>
+                        <div class="online-indicator"></div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">CR</div>
+                            <div class="technician-info">
+                                <h3>Carlos Ruiz</h3>
+                                <div class="technician-specialty">Especialista en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.9 (127 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">2.1km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$45k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Chapinero, Bogotá</div>
+                        <div class="technician-description">
+                            Especialista certificado en reparación de laptops y computadores de escritorio. 
+                            Experiencia en todas las marcas principales. Servicio rápido y garantía incluida.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=1" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=1" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+
+                    <!-- Técnico 2 -->
+                    <div class="technician-card" data-service-type="home">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge home">🏠 Solo A Domicilio</div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">MG</div>
+                            <div class="technician-info">
+                                <h3>María González</h3>
+                                <div class="technician-specialty">Técnica en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.8 (89 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">3+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">3.5km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$40k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Usaquén, Bogotá</div>
+                        <div class="technician-description">
+                            Técnica especializada en laptops y tablets. Reparaciones rápidas, 
+                            cambio de pantallas, teclados y actualizaciones de hardware.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=2" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=2" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+
+                    <!-- Técnico 3 -->
+                    <div class="technician-card" data-service-type="local">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge local">🏪 Solo Local</div>
+                        <div class="online-indicator"></div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">AL</div>
+                            <div class="technician-info">
+                                <h3>Andrés López</h3>
+                                <div class="technician-specialty">Especialista en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.9 (156 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">8+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">1.8km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$50k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Zona Rosa, Bogotá</div>
+                        <div class="technician-description">
+                            Experto en reparación de computadores Mac y PC. Certificado Apple y Microsoft. 
+                            Servicio a domicilio con herramientas profesionales.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=3" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=3" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+
+                    <!-- Técnico 4 -->
+                    <div class="technician-card" data-service-type="both">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge both">🏠 A Domicilio + Local</div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">JS</div>
+                            <div class="technician-info">
+                                <h3>Jorge Silva</h3>
+                                <div class="technician-specialty">Técnico en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-text">4.6 (73 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">4+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.2km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$35k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Suba, Bogotá</div>
+                        <div class="technician-description">
+                            Especialista en laptops gaming y computadores de alto rendimiento. 
+                            Reparaciones de tarjetas gráficas y sistemas de refrigeración.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=4" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=4" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+
+                    <!-- Técnico 5 -->
+                    <div class="technician-card" data-service-type="home">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge home">🏠 Solo A Domicilio</div>
+                        <div class="online-indicator"></div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">LR</div>
+                            <div class="technician-info">
+                                <h3>Laura Rodríguez</h3>
+                                <div class="technician-specialty">Técnica en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.8 (94 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">6+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">2.7km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$42k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Teusaquillo, Bogotá</div>
+                        <div class="technician-description">
+                            Técnica especializada en laptops empresariales y computadores de oficina. 
+                            Servicio rápido y confidencial para empresas.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=5" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=5" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+
+                    <!-- Técnico 6 -->
+                    <div class="technician-card" data-service-type="local">
+                        <div class="verified-badge">✓ Verificado</div>
+                        <div class="service-type-badge local">🏪 Solo Local</div>
+                        <div class="technician-header">
+                            <div class="technician-avatar">DM</div>
+                            <div class="technician-info">
+                                <h3>Diego Martínez</h3>
+                                <div class="technician-specialty">Especialista en Computadores</div>
+                                <div class="technician-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.9 (112 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">7+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">3.1km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$48k</div>
+                                <div class="stat-label">Desde</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">📍 Kennedy, Bogotá</div>
+                        <div class="technician-description">
+                            Experto en reparación de laptops y computadores. Especialista en recuperación 
+                            de datos y reparación de placas madre.
+                        </div>
+                        <div class="technician-actions">
+                            <a href="perfil-tecnico.html?id=6" class="btn-primary">Ver Perfil</a>
+                            <a href="solicitar-servicio.html?tech=6" class="btn-secondary">Solicitar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container" id="mapContainer" style="display: none;">
+                    <div class="map-header">
+                        <h3>Técnicos en el Mapa</h3>
+                        <p>Haz clic en los marcadores para ver información del técnico</p>
+                    </div>
+                    <div class="map-placeholder" id="mapPlaceholder">
+                        <div class="map-mockup">
+                            <div class="map-marker" data-tech="1" style="top: 30%; left: 25%;">
+                                <div class="marker-icon">CR</div>
+                                <div class="marker-tooltip">Carlos Ruiz<br>Chapinero</div>
+                            </div>
+                            <div class="map-marker" data-tech="2" style="top: 45%; left: 40%;">
+                                <div class="marker-icon">MG</div>
+                                <div class="marker-tooltip">María González<br>Usaquén</div>
+                            </div>
+                            <div class="map-marker" data-tech="3" style="top: 25%; left: 60%;">
+                                <div class="marker-icon">AL</div>
+                                <div class="marker-tooltip">Andrés López<br>Zona Rosa</div>
+                            </div>
+                            <div class="map-marker" data-tech="4" style="top: 60%; left: 20%;">
+                                <div class="marker-icon">JS</div>
+                                <div class="marker-tooltip">Jorge Silva<br>Suba</div>
+                            </div>
+                            <div class="map-marker" data-tech="5" style="top: 40%; left: 70%;">
+                                <div class="marker-icon">LR</div>
+                                <div class="marker-tooltip">Laura Rodríguez<br>Teusaquillo</div>
+                            </div>
+                            <div class="map-marker" data-tech="6" style="top: 70%; left: 50%;">
+                                <div class="marker-icon">DM</div>
+                                <div class="marker-tooltip">Diego Martínez<br>Kennedy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>Siguiente →</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Búsqueda
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                console.log('Buscando:', query);
+                // En una app real, aquí harías la búsqueda
+                updateSearchInfo(query);
+            } else {
+                searchInput.focus();
+            }
+        }
+        
+        function updateSearchInfo(query) {
+            const searchQuery = document.querySelector('.search-query');
+            const searchCount = document.querySelector('.search-count');
+            
+            searchQuery.textContent = `Resultados para: "${query}"`;
+            searchCount.textContent = `${Math.floor(Math.random() * 20) + 5} técnicos encontrados en Bogotá`;
+        }
+        
+        if (searchBtn) searchBtn.addEventListener('click', performSearch);
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+
+        // Toggle de vista (Lista/Mapa)
+        const viewButtons = document.querySelectorAll('.view-btn');
+        const resultsGrid = document.getElementById('resultsGrid');
+        const mapContainer = document.getElementById('mapContainer');
+        
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                viewButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const view = this.dataset.view;
+                if (view === 'map') {
+                    resultsGrid.style.display = 'none';
+                    mapContainer.style.display = 'block';
+                } else {
+                    resultsGrid.style.display = 'grid';
+                    mapContainer.style.display = 'none';
+                }
+            });
+        });
+
+        // Filtros
+        const filters = document.querySelectorAll('.filter-select');
+        filters.forEach(filter => {
+            filter.addEventListener('change', function() {
+                console.log(`${this.id}: ${this.value}`);
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+            const serviceTypeFilter = document.getElementById('serviceTypeFilter').value;
+            const cards = document.querySelectorAll('.technician-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const cardServiceType = card.dataset.serviceType;
+                let showCard = true;
+                
+                if (serviceTypeFilter !== 'all' && cardServiceType !== serviceTypeFilter) {
+                    showCard = false;
+                }
+                
+                if (showCard) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Actualizar contador de resultados
+            document.getElementById('resultsCount').textContent = `${visibleCount} técnicos encontrados`;
+        }
+
+        // Marcadores del mapa
+        const mapMarkers = document.querySelectorAll('.map-marker');
+        mapMarkers.forEach(marker => {
+            marker.addEventListener('click', function() {
+                const techId = this.dataset.tech;
+                console.log('Técnico seleccionado:', techId);
+                // En una app real, aquí mostrarías más información del técnico
+                alert(`Técnico ${techId} seleccionado en el mapa`);
+            });
+        });
+
+        // Paginación
+        const paginationButtons = document.querySelectorAll('.pagination button');
+        paginationButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                paginationButtons.forEach(btn => btn.classList.remove('active'));
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                console.log('Página:', this.textContent);
+            });
+        });
+
+        // Animación de entrada para las tarjetas
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        const cards = document.querySelectorAll('.technician-card');
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Efecto ripple en botones
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Log para debug
+        console.log('%c🔍 FixNow - Resultados de Búsqueda', 'color: #1e40af; font-weight: bold; font-size: 16px;');
+        console.log('Página de resultados cargada');
+    </script>
+</body>
+</html>

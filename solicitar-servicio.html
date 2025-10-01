@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicitar servicio técnico - FixNow">
+    <title>Solicitar Servicio | FixNow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --primary-light: #3b82f6;
+            --secondary: #0ea5e9; --accent: #f97316; --accent-dark: #ea580c;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 1000; transition: all 0.3s; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; position: relative; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: var(--gray-900); text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .back-btn { display: flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .back-btn:hover { color: var(--accent); }
+        .main-content { padding-top: 100px; min-height: 100vh; background: var(--gray-50); }
+        .request-header { background: white; padding: 40px 0; border-bottom: 1px solid var(--gray-200); }
+        .request-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px 0; }
+        .request-form { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .technician-info { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); height: fit-content; }
+        .section-title { font-size: 28px; font-weight: 700; color: var(--gray-900); margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; font-size: 16px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 15px; border: 2px solid var(--gray-200); border-radius: 12px; font-size: 16px; transition: all 0.3s; background: white; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+        .form-textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; }
+        .checkbox-group label { font-size: 14px; color: var(--gray-600); }
+        .checkbox-group a { color: var(--accent); text-decoration: none; }
+        .checkbox-group a:hover { text-decoration: underline; }
+        .submit-btn { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .technician-card { text-align: center; }
+        .technician-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 32px; margin: 0 auto 20px; }
+        .technician-name { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+        .technician-specialty { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 15px; }
+        .technician-rating { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 20px; }
+        .stars { color: var(--accent); font-size: 16px; }
+        .rating-text { font-size: 14px; color: var(--gray-600); }
+        .technician-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-item { text-align: center; padding: 10px; background: var(--gray-50); border-radius: 10px; }
+        .stat-number { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+        .stat-label { font-size: 12px; color: var(--gray-600); }
+        .technician-location { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; color: var(--gray-600); margin-bottom: 20px; }
+        .price-estimate { background: var(--gray-50); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .price-title { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 10px; }
+        .price-range { font-size: 18px; font-weight: 700; color: var(--accent); }
+        .urgency-selector { margin-bottom: 30px; }
+        .urgency-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .urgency-option { padding: 15px; border: 2px solid var(--gray-200); border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .urgency-option:hover { border-color: var(--accent); }
+        .urgency-option.selected { border-color: var(--accent); background: rgba(249,115,22,0.1); }
+        .urgency-icon { font-size: 24px; margin-bottom: 8px; }
+        .urgency-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+        .urgency-price { font-size: 12px; color: var(--accent); font-weight: 600; }
+        .service-timeline { background: var(--gray-50); padding: 20px; border-radius: 15px; }
+        .timeline-title { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 15px; }
+        .timeline-steps { display: flex; flex-direction: column; gap: 10px; }
+        .timeline-step { display: flex; align-items: center; gap: 10px; }
+        .step-number { width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+        .step-text { font-size: 14px; color: var(--gray-700); }
+        @media (max-width: 768px) {
+            .request-content { grid-template-columns: 1fr; gap: 20px; }
+            .request-form, .technician-info { padding: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .urgency-options { grid-template-columns: 1fr; }
+            .technician-stats { grid-template-columns: repeat(2, 1fr); }
+            .main-content { padding-top: 80px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .request-form, .technician-info { padding: 15px; }
+            .section-title { font-size: 24px; }
+            .technician-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🦫</span>
+                    <span class="logo-text">FixNow</span>
+                </a>
+                <a href="perfil-tecnico.html" class="back-btn">
+                    ← Volver al Perfil
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="request-header">
+            <div class="container">
+                <h1 class="section-title">Solicitar Servicio</h1>
+            </div>
+        </section>
+
+        <section class="request-content">
+            <div class="container">
+                <div class="request-form">
+                    <form id="serviceRequestForm">
+                        <div class="form-group">
+                            <label for="serviceType" class="form-label">Tipo de Servicio *</label>
+                            <select id="serviceType" name="serviceType" class="form-select" required>
+                                <option value="">Selecciona el tipo de servicio</option>
+                                <option value="repair-laptop">Reparación de Laptop</option>
+                                <option value="repair-pc">Reparación de PC</option>
+                                <option value="screen-replacement">Cambio de Pantalla</option>
+                                <option value="keyboard-replacement">Cambio de Teclado</option>
+                                <option value="data-recovery">Recuperación de Datos</option>
+                                <option value="maintenance">Mantenimiento</option>
+                                <option value="motherboard-repair">Reparación de Placa Madre</option>
+                                <option value="software-installation">Instalación de Software</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deviceBrand" class="form-label">Marca del Dispositivo *</label>
+                            <input type="text" id="deviceBrand" name="deviceBrand" class="form-input" placeholder="Ej: Dell, HP, Lenovo, Asus..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deviceModel" class="form-label">Modelo del Dispositivo</label>
+                            <input type="text" id="deviceModel" name="deviceModel" class="form-input" placeholder="Ej: Inspiron 15 3000, Pavilion 15...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="problemDescription" class="form-label">Descripción del Problema *</label>
+                            <textarea id="problemDescription" name="problemDescription" class="form-textarea" placeholder="Describe detalladamente qué problema tiene tu dispositivo..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Urgencia del Servicio *</label>
+                            <div class="urgency-selector">
+                                <div class="urgency-options">
+                                    <div class="urgency-option" data-urgency="low">
+                                        <div class="urgency-icon">📅</div>
+                                        <div class="urgency-name">Normal</div>
+                                        <div class="urgency-price">Sin recargo</div>
+                                    </div>
+                                    <div class="urgency-option selected" data-urgency="medium">
+                                        <div class="urgency-icon">⚡</div>
+                                        <div class="urgency-name">Urgente</div>
+                                        <div class="urgency-price">+20%</div>
+                                    </div>
+                                    <div class="urgency-option" data-urgency="high">
+                                        <div class="urgency-icon">🚨</div>
+                                        <div class="urgency-name">Emergencia</div>
+                                        <div class="urgency-price">+50%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientName" class="form-label">Tu Nombre *</label>
+                                <input type="text" id="clientName" name="clientName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone" class="form-label">Teléfono *</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientEmail" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="clientEmail" name="clientEmail" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceAddress" class="form-label">Dirección del Servicio *</label>
+                            <input type="text" id="serviceAddress" name="serviceAddress" class="form-input" placeholder="Dirección completa donde se realizará el servicio" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredDate" class="form-label">Fecha Preferida</label>
+                            <input type="date" id="preferredDate" name="preferredDate" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredTime" class="form-label">Hora Preferida</label>
+                            <select id="preferredTime" name="preferredTime" class="form-select">
+                                <option value="">Selecciona una hora</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">Acepto los <a href="#" target="_blank">Términos y Condiciones</a> del servicio *</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            📋 Enviar Solicitud
+                        </button>
+                    </form>
+                </div>
+
+                <div class="technician-info">
+                    <div class="technician-card">
+                        <div class="technician-avatar">CR</div>
+                        <h3 class="technician-name">Carlos Ruiz</h3>
+                        <div class="technician-specialty">Especialista en Computadores</div>
+                        <div class="technician-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.9 (127 reseñas)</span>
+                        </div>
+                        <div class="technician-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Años Exp.</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">2.1km</div>
+                                <div class="stat-label">Distancia</div>
+                            </div>
+                        </div>
+                        <div class="technician-location">
+                            📍 Chapinero, Bogotá
+                        </div>
+                        <div class="price-estimate">
+                            <div class="price-title">Precio Estimado</div>
+                            <div class="price-range" id="priceRange">$45,000 - $80,000</div>
+                        </div>
+                        <div class="service-timeline">
+                            <div class="timeline-title">Proceso del Servicio</div>
+                            <div class="timeline-steps">
+                                <div class="timeline-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-text">Recibes confirmación</div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-text">Técnico llega al lugar</div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-text">Diagnóstico del problema</div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-text">Reparación y entrega</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Formulario de solicitud
+        const form = document.getElementById('serviceRequestForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const priceRange = document.getElementById('priceRange');
+
+        // Selector de urgencia
+        const urgencyOptions = document.querySelectorAll('.urgency-option');
+        urgencyOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                urgencyOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                updatePriceEstimate();
+            });
+        });
+
+        // Actualizar precio según urgencia
+        function updatePriceEstimate() {
+            const selectedUrgency = document.querySelector('.urgency-option.selected');
+            const urgency = selectedUrgency ? selectedUrgency.dataset.urgency : 'medium';
+            
+            let basePrice = '45,000 - 80,000';
+            let urgencyText = '';
+            
+            switch(urgency) {
+                case 'low':
+                    urgencyText = 'Sin recargo';
+                    break;
+                case 'medium':
+                    urgencyText = '+20%';
+                    break;
+                case 'high':
+                    urgencyText = '+50%';
+                    break;
+            }
+            
+            priceRange.textContent = `$${basePrice} ${urgencyText}`;
+        }
+
+        // Actualizar precio según tipo de servicio
+        const serviceTypeSelect = document.getElementById('serviceType');
+        serviceTypeSelect.addEventListener('change', function() {
+            const servicePrices = {
+                'repair-laptop': '45,000 - 80,000',
+                'repair-pc': '40,000 - 70,000',
+                'screen-replacement': '80,000 - 150,000',
+                'keyboard-replacement': '60,000 - 120,000',
+                'data-recovery': '100,000 - 200,000',
+                'maintenance': '30,000 - 50,000',
+                'motherboard-repair': '120,000 - 300,000',
+                'software-installation': '25,000 - 40,000',
+                'other': '50,000 - 100,000'
+            };
+            
+            const selectedService = this.value;
+            if (selectedService && servicePrices[selectedService]) {
+                const basePrice = servicePrices[selectedService];
+                updatePriceEstimate();
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Deshabilitar botón durante el envío
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Enviando...';
+            
+            // Simular envío (en una app real aquí harías la petición al servidor)
+            setTimeout(() => {
+                alert('🎉 ¡Solicitud enviada exitosamente!\n\nCarlos recibirá tu solicitud y te contactará en las próximas 2 horas para confirmar el servicio.');
+                
+                // Resetear formulario
+                form.reset();
+                urgencyOptions.forEach(opt => opt.classList.remove('selected'));
+                document.querySelector('[data-urgency="medium"]').classList.add('selected');
+                updatePriceEstimate();
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📋 Enviar Solicitud';
+            }, 2000);
+        });
+
+        // Validación en tiempo real
+        const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = '#ef4444';
+                } else {
+                    this.style.borderColor = '#10b981';
+                }
+            });
+        });
+
+        // Establecer fecha mínima como hoy
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+
+        // Log para debug
+        console.log('%c📋 FixNow - Solicitar Servicio', 'color: #1e40af; font-weight: bold; font-size: 16px;');
+        console.log('Formulario de solicitud cargado');
+    </script>
+</body>
+</html>

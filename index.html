@@ -244,6 +244,7 @@
                     <li><a href="#como-funciona">Cómo Funciona</a></li>
                     <li><a href="#precios">Precios</a></li>
                     <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
                     <li><a href="#contact" class="btn-primary-small">Comenzar</a></li>
                 </ul>
                 <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
@@ -263,7 +264,7 @@
                     </div>
                 </div>
                 <div class="hero-buttons fade-in-delay-3">
-                    <button class="btn-secondary btn-large">Soy Técnico</button>
+                    <a href="tecnico.html" class="btn-secondary btn-large">Soy Técnico</a>
                 </div>
                 <div class="hero-stats fade-in-delay-4">
                     <div class="stat"><div class="stat-number">5,000+</div><div class="stat-label">Técnicos Activos</div></div>
@@ -394,8 +395,8 @@
                 <h2 class="cta-title">¿Listo para Solucionar tu Problema?</h2>
                 <p class="cta-description">Únete a miles de personas que ya confían en FixNow para sus reparaciones</p>
                 <div class="cta-buttons">
-                    <button class="btn-primary btn-large">Buscar Técnico Ahora</button>
-                    <button class="btn-secondary-light btn-large">Registrarme como Técnico</button>
+                    <a href="buscar-tecnicos.html" class="btn-primary btn-large">Buscar Técnico Ahora</a>
+                    <a href="tecnico.html" class="btn-secondary-light btn-large">Registrarme como Técnico</a>
                 </div>
             </div>
         </div>
@@ -510,7 +511,7 @@
             const query = searchInput.value.trim();
             if (query) {
                 console.log('Buscando:', query);
-                alert(`🦫 Buscando técnicos para: "${query}"\n\nEn una app real, aquí mostrarías resultados de técnicos disponibles.`);
+                window.location.href = `buscar-tecnicos.html?q=${encodeURIComponent(query)}`;
             } else {
                 searchInput.focus();
             }

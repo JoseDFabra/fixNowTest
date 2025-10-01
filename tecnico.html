@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Únete como técnico a FixNow - Conecta con clientes y aumenta tus ingresos">
+    <title>Únete como Técnico | FixNow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --primary-light: #3b82f6;
+            --secondary: #0ea5e9; --accent: #f97316; --accent-dark: #ea580c;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 1000; transition: all 0.3s; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; position: relative; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: var(--gray-900); text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .back-btn { display: flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .back-btn:hover { color: var(--accent); }
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 80px; overflow: hidden; background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%); }
+        .hero-background { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 0; }
+        .gradient-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: float 20s infinite ease-in-out; }
+        .blob-1 { width: 500px; height: 500px; background: linear-gradient(135deg, #3b82f6, #1e40af); top: -100px; left: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: linear-gradient(135deg, #0ea5e9, #06b6d4); bottom: -100px; right: -100px; animation-delay: -5s; }
+        .blob-3 { width: 350px; height: 350px; background: linear-gradient(135deg, #14b8a6, #10b981); top: 50%; left: 50%; animation-delay: -10s; }
+        @keyframes float { 0%, 100% { transform: translate(0,0) scale(1); } 33% { transform: translate(50px,-50px) scale(1.1); } 66% { transform: translate(-50px,50px) scale(0.9); } }
+        .hero-content { position: relative; z-index: 1; text-align: center; color: white; max-width: 900px; margin: 0 auto; padding: 40px 20px; width: 100%; }
+        .hero-title { font-size: 72px; font-weight: 800; line-height: 1.1; margin-bottom: 30px; }
+        .gradient-text { background: linear-gradient(135deg, #fbbf24, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-description { font-size: 22px; margin-bottom: 40px; opacity: 0.95; line-height: 1.7; }
+        .hero-stats { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; margin-bottom: 40px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 48px; font-weight: 700; margin-bottom: 5px; }
+        .stat-label { font-size: 16px; opacity: 0.9; }
+        .fade-in { animation: fadeIn 1s ease-out; }
+        .fade-in-delay-1 { animation: fadeIn 1s ease-out 0.2s backwards; }
+        .fade-in-delay-2 { animation: fadeIn 1s ease-out 0.4s backwards; }
+        .fade-in-delay-3 { animation: fadeIn 1s ease-out 0.6s backwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .btn-primary, .btn-secondary, .btn-secondary-light { padding: 14px 32px; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-block; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; }
+        .btn-secondary-light { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
+        .btn-secondary-light:hover { background: white; color: var(--primary); }
+        .btn-large { padding: 16px 40px; font-size: 17px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-size: 48px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .section-description { font-size: 20px; color: var(--gray-600); max-width: 600px; margin: 0 auto; }
+        .benefits { padding: 100px 0; background: var(--gray-50); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .benefit-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; text-align: center; border: 2px solid transparent; }
+        .benefit-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); border-color: var(--accent); }
+        .benefit-icon { font-size: 64px; margin-bottom: 20px; }
+        .benefit-title { font-size: 22px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .benefit-description { font-size: 15px; color: var(--gray-600); line-height: 1.7; }
+        .registration { padding: 100px 0; }
+        .registration-content { max-width: 800px; margin: 0 auto; }
+        .form-container { background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--gray-200); }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; font-size: 16px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 15px; border: 2px solid var(--gray-200); border-radius: 12px; font-size: 16px; transition: all 0.3s; background: white; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+        .form-textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; }
+        .checkbox-group label { font-size: 14px; color: var(--gray-600); }
+        .checkbox-group a { color: var(--accent); text-decoration: none; }
+        .checkbox-group a:hover { text-decoration: underline; }
+        .submit-btn { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .testimonials { padding: 100px 0; background: var(--gray-50); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .testimonial-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+        .testimonial-rating { color: var(--accent); font-size: 20px; margin-bottom: 20px; }
+        .testimonial-text { font-size: 18px; line-height: 1.7; color: var(--gray-700); margin-bottom: 30px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+        .author-name { font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
+        .author-role { font-size: 14px; color: var(--gray-600); }
+        .cta { padding: 100px 0; background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%); color: white; }
+        .cta-content { text-align: center; max-width: 800px; margin: 0 auto; }
+        .cta-title { font-size: 48px; font-weight: 700; margin-bottom: 20px; }
+        .cta-description { font-size: 22px; margin-bottom: 40px; opacity: 0.95; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; padding: 0 20px; }
+        .footer { background: var(--gray-900); color: var(--gray-300); padding: 60px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: white; margin-bottom: 15px; }
+        .footer-description { font-size: 14px; line-height: 1.7; }
+        .footer-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 15px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: var(--gray-400); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid var(--gray-800); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-social { display: flex; gap: 20px; }
+        .footer-social a { color: var(--gray-400); text-decoration: none; font-size: 18px; transition: color 0.3s; }
+        .footer-social a:hover { color: white; }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 42px; }
+            .hero-description { font-size: 18px; }
+            .hero-stats { gap: 30px; }
+            .stat-number { font-size: 36px; }
+            .section-title { font-size: 36px; }
+            .benefits-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .cta-title { font-size: 36px; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .cta-buttons button { width: 100%; max-width: 300px; margin: 5px 0; }
+            .footer-content { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .form-container { padding: 30px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-content { padding: 30px 15px; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 32px; }
+            .hero-description { font-size: 16px; }
+            .section-title { font-size: 28px; }
+            .cta-title { font-size: 28px; }
+            .hero-stats { gap: 20px; }
+            .stat-number { font-size: 28px; }
+            .stat-label { font-size: 14px; }
+            .container { padding: 0 15px; }
+            .hero-content { padding: 25px 10px; }
+        }
+        @media (max-width: 360px) {
+            .hero-title { font-size: 28px; }
+            .hero-description { font-size: 14px; }
+            .section-title { font-size: 24px; }
+            .cta-title { font-size: 24px; }
+            .hero-stats { flex-direction: column; gap: 15px; }
+            .stat-number { font-size: 24px; }
+            .stat-label { font-size: 12px; }
+            .hero-content { padding: 20px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🦫</span>
+                    <span class="logo-text">FixNow</span>
+                </a>
+                <a href="index.html" class="back-btn">
+                    ← Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title fade-in">Únete como <span class="gradient-text">Técnico</span></h1>
+                <p class="hero-description fade-in-delay-1">Conecta con clientes que necesitan tus servicios y aumenta tus ingresos de manera profesional</p>
+                <div class="hero-stats fade-in-delay-2">
+                    <div class="stat">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-label">Técnicos Activos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$2,500</div>
+                        <div class="stat-label">Ingreso Promedio/Mes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4.8★</div>
+                        <div class="stat-label">Valoración</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+            <div class="gradient-blob blob-3"></div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por Qué Elegir FixNow?</h2>
+                <p class="section-description">Ventajas exclusivas para técnicos profesionales</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3 class="benefit-title">Más Ingresos</h3>
+                    <p class="benefit-description">Accede a una base de clientes amplia y aumenta tus ingresos hasta un 300%</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3 class="benefit-title">Solicitudes Constantes</h3>
+                    <p class="benefit-description">Recibe solicitudes de servicio todos los días, sin necesidad de buscar clientes</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3 class="benefit-title">Pagos Seguros</h3>
+                    <p class="benefit-description">Recibe tus pagos de forma segura y puntual, sin preocuparte por cobros</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3 class="benefit-title">App Móvil</h3>
+                    <p class="benefit-description">Gestiona tus servicios desde cualquier lugar con nuestra app móvil</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⭐</div>
+                    <h3 class="benefit-title">Reputación</h3>
+                    <p class="benefit-description">Construye tu reputación con reseñas verificadas de clientes satisfechos</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3 class="benefit-title">Flexibilidad</h3>
+                    <p class="benefit-description">Trabaja cuando quieras, donde quieras. Tú decides tu horario</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="registration">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Regístrate como Técnico</h2>
+                <p class="section-description">Completa el formulario y comienza a recibir solicitudes en menos de 24 horas</p>
+            </div>
+            <div class="registration-content">
+                <div class="form-container">
+                    <form id="technicianForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">Nombre *</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Apellido *</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">Correo Electrónico *</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Teléfono *</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialty" class="form-label">Especialidad Principal *</label>
+                            <select id="specialty" name="specialty" class="form-select" required>
+                                <option value="">Selecciona tu especialidad</option>
+                                <option value="computers">Computadores y Laptops</option>
+                                <option value="phones">Celulares y Tablets</option>
+                                <option value="tv">Televisores y Audio</option>
+                                <option value="appliances">Electrodomésticos</option>
+                                <option value="electricity">Electricidad</option>
+                                <option value="plumbing">Plomería</option>
+                                <option value="refrigeration">Refrigeración</option>
+                                <option value="locksmith">Cerrajería</option>
+                                <option value="other">Otra</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience" class="form-label">Años de Experiencia *</label>
+                            <select id="experience" name="experience" class="form-select" required>
+                                <option value="">Selecciona tu experiencia</option>
+                                <option value="0-1">0-1 años</option>
+                                <option value="2-5">2-5 años</option>
+                                <option value="6-10">6-10 años</option>
+                                <option value="10+">Más de 10 años</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location" class="form-label">Ciudad/Área de Servicio *</label>
+                            <input type="text" id="location" name="location" class="form-input" placeholder="Ej: Bogotá, Medellín, Cali..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description" class="form-label">Descripción de tus Servicios</label>
+                            <textarea id="description" name="description" class="form-textarea" placeholder="Describe brevemente los servicios que ofreces y tu experiencia..."></textarea>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">Acepto los <a href="#" target="_blank">Términos y Condiciones</a> y la <a href="#" target="_blank">Política de Privacidad</a> *</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Quiero recibir notificaciones sobre nuevas oportunidades y actualizaciones</label>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            🚀 Registrarme como Técnico
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Lo que Dicen Nuestros Técnicos</h2>
+                <p class="section-description">Historias reales de técnicos que han transformado su negocio</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Desde que me uní a FixNow, mis ingresos se triplicaron. Antes trabajaba solo los fines de semana, ahora trabajo todos los días y tengo más clientes de los que puedo atender."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <div class="author-name">Carlos Ruiz</div>
+                            <div class="author-role">Técnico en Computadores - Medellín</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"La plataforma es súper fácil de usar. Los pagos llegan puntuales y los clientes son serios. Ya no tengo que preocuparme por buscar trabajo, ellos me encuentran a mí."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MG</div>
+                        <div class="author-info">
+                            <div class="author-name">María González</div>
+                            <div class="author-role">Técnica en Electrodomésticos - Bogotá</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"FixNow me ayudó a profesionalizar mi negocio. Ahora tengo un perfil completo, reseñas verificadas y acceso a herramientas que me hacen más eficiente."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AL</div>
+                        <div class="author-info">
+                            <div class="author-name">Andrés López</div>
+                            <div class="author-role">Técnico en Electricidad - Cali</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para Comenzar?</h2>
+                <p class="cta-description">Únete a la plataforma más confiable para técnicos profesionales</p>
+                <div class="cta-buttons">
+                    <a href="#registration" class="btn-primary btn-large">Registrarme Ahora</a>
+                    <a href="index.html" class="btn-secondary-light btn-large">Ver Página Principal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🦫</span>
+                        <span class="logo-text">FixNow</span>
+                    </div>
+                    <p class="footer-description">Conectamos técnicos expertos con personas que necesitan soluciones rápidas y confiables.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Para Técnicos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#benefits">Beneficios</a></li>
+                        <li><a href="#registration">Registro</a></li>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Recursos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Para Clientes</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Buscar Técnico</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#como-funciona">Cómo Funciona</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Términos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FixNow. Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="Facebook">f</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Formulario de registro
+        const form = document.getElementById('technicianForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Deshabilitar botón durante el envío
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Registrando...';
+            
+            // Simular envío (en una app real aquí harías la petición al servidor)
+            setTimeout(() => {
+                alert('🎉 ¡Registro exitoso!\n\nHemos recibido tu información. Te contactaremos en las próximas 24 horas para completar tu verificación.');
+                
+                // Resetear formulario
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = '🚀 Registrarme como Técnico';
+            }, 2000);
+        });
+
+        // Validación en tiempo real
+        const inputs = form.querySelectorAll('input[required], select[required]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = '#ef4444';
+                } else {
+                    this.style.borderColor = '#10b981';
+                }
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const targetPosition = target.offsetTop - 80;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Efecto ripple en botones
+        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-secondary-light').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Animación de entrada para las tarjetas
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        const cards = document.querySelectorAll('.benefit-card, .testimonial-card');
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Actualizar año del footer
+        const currentYear = new Date().getFullYear();
+        const footerText = document.querySelector('.footer-bottom p');
+        if (footerText) footerText.textContent = `© ${currentYear} FixNow. Todos los derechos reservados.`;
+
+        // Log para debug
+        console.log('%c🦫 FixNow - Página de Técnicos', 'color: #1e40af; font-weight: bold; font-size: 16px;');
+        console.log('Página cargada exitosamente');
+    </script>
+</body>
+</html>
