@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FixNow - Conectamos técnicos expertos con personas que necesitan soluciones. Reparaciones rápidas y confiables.">
+    <title>FixNow - Tu Solución Técnica a un Click</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --primary-light: #3b82f6;
+            --secondary: #0ea5e9; --accent: #f97316;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); z-index: 1000; transition: all 0.3s; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: var(--gray-900); }
+        .logo-icon { font-size: 28px; }
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--gray-700); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; }
+        .mobile-menu-btn span { width: 25px; height: 3px; background: var(--gray-800); border-radius: 2px; }
+        .btn-primary, .btn-secondary, .btn-secondary-light, .btn-primary-small { padding: 14px 32px; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; }
+        .btn-secondary-light { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
+        .btn-secondary-light:hover { background: white; color: var(--primary); }
+        .btn-primary-small { padding: 10px 24px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-large { padding: 16px 40px; font-size: 17px; }
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 80px; overflow: hidden; background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%); }
+        .hero-background { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 0; }
+        .gradient-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: float 20s infinite ease-in-out; }
+        .blob-1 { width: 500px; height: 500px; background: linear-gradient(135deg, #3b82f6, #1e40af); top: -100px; left: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: linear-gradient(135deg, #0ea5e9, #06b6d4); bottom: -100px; right: -100px; animation-delay: -5s; }
+        .blob-3 { width: 350px; height: 350px; background: linear-gradient(135deg, #14b8a6, #10b981); top: 50%; left: 50%; animation-delay: -10s; }
+        @keyframes float { 0%, 100% { transform: translate(0,0) scale(1); } 33% { transform: translate(50px,-50px) scale(1.1); } 66% { transform: translate(-50px,50px) scale(0.9); } }
+        .hero-content { position: relative; z-index: 1; text-align: center; color: white; max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero-title { font-size: 72px; font-weight: 800; line-height: 1.1; margin-bottom: 30px; }
+        .gradient-text { background: linear-gradient(135deg, #fbbf24, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-description { font-size: 22px; margin-bottom: 40px; opacity: 0.95; line-height: 1.7; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+        .hero-stats { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 48px; font-weight: 700; margin-bottom: 5px; }
+        .stat-label { font-size: 16px; opacity: 0.9; }
+        .fade-in { animation: fadeIn 1s ease-out; }
+        .fade-in-delay-1 { animation: fadeIn 1s ease-out 0.2s backwards; }
+        .fade-in-delay-2 { animation: fadeIn 1s ease-out 0.4s backwards; }
+        .fade-in-delay-3 { animation: fadeIn 1s ease-out 0.6s backwards; }
+        .fade-in-delay-4 { animation: fadeIn 1s ease-out 0.8s backwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-size: 48px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .section-description { font-size: 20px; color: var(--gray-600); max-width: 600px; margin: 0 auto; }
+        .services { padding: 100px 0; background: var(--gray-50); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; text-align: center; border: 2px solid transparent; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); border-color: var(--accent); }
+        .service-icon { font-size: 64px; margin-bottom: 20px; }
+        .service-title { font-size: 22px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .service-description { font-size: 15px; color: var(--gray-600); line-height: 1.7; }
+        .features { padding: 100px 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+        .feature-icon { font-size: 48px; margin-bottom: 20px; }
+        .feature-title { font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .feature-description { font-size: 16px; color: var(--gray-600); line-height: 1.7; }
+        .how-it-works { padding: 100px 0; background: var(--gray-50); }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 60px; }
+        .step-card { text-align: center; position: relative; }
+        .step-number { width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent), #ea580c); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; margin: 0 auto 30px; box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        .step-title { font-size: 24px; font-weight: 700; margin-bottom: 15px; color: var(--gray-900); }
+        .step-description { font-size: 16px; color: var(--gray-600); line-height: 1.7; }
+        .pricing { padding: 100px 0; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .pricing-card { background: white; border: 2px solid var(--gray-200); border-radius: 20px; padding: 40px; position: relative; transition: all 0.3s; }
+        .pricing-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+        .pricing-card.featured { border-color: var(--accent); background: linear-gradient(135deg, #eff6ff, #ffffff); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .popular-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--accent), #ea580c); color: white; padding: 8px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+        .pricing-header { text-align: center; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 2px solid var(--gray-100); }
+        .pricing-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; color: var(--gray-900); }
+        .pricing-price { display: flex; justify-content: center; align-items: baseline; gap: 5px; }
+        .currency { font-size: 24px; color: var(--gray-600); }
+        .amount { font-size: 64px; font-weight: 800; color: var(--accent); }
+        .period { font-size: 18px; color: var(--gray-600); }
+        .pricing-features { list-style: none; margin-bottom: 30px; }
+        .pricing-features li { padding: 12px 0; font-size: 16px; color: var(--gray-700); }
+        .pricing-features li.disabled { color: var(--gray-400); }
+        .testimonials { padding: 100px 0; background: var(--gray-50); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .testimonial-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+        .testimonial-rating { color: var(--accent); font-size: 20px; margin-bottom: 20px; }
+        .testimonial-text { font-size: 18px; line-height: 1.7; color: var(--gray-700); margin-bottom: 30px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+        .search-container { max-width: 700px; margin: 0 auto 40px; }
+        .search-box { display: flex; gap: 10px; background: white; padding: 8px; border-radius: 60px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .search-input { flex: 1; border: none; padding: 18px 28px; font-size: 18px; border-radius: 50px; outline: none; color: var(--gray-800); }
+        .search-input::placeholder { color: var(--gray-400); }
+        .search-btn { background: linear-gradient(135deg, var(--accent), #ea580c); color: white; border: none; padding: 18px 40px; border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+        .search-btn:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(249,115,22,0.4); }
+        .beaver-mascot { font-size: 120px; margin-bottom: 20px; animation: wave 2s ease-in-out infinite; display: inline-block; }
+        @keyframes wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+        .author-name { font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
+        .author-role { font-size: 14px; color: var(--gray-600); }
+        .cta { padding: 100px 0; background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%); color: white; }
+        .cta-content { text-align: center; max-width: 800px; margin: 0 auto; }
+        .cta-title { font-size: 48px; font-weight: 700; margin-bottom: 20px; }
+        .cta-description { font-size: 22px; margin-bottom: 40px; opacity: 0.95; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .footer { background: var(--gray-900); color: var(--gray-300); padding: 60px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: white; margin-bottom: 15px; }
+        .footer-description { font-size: 14px; line-height: 1.7; }
+        .footer-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 15px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: var(--gray-400); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid var(--gray-800); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-social { display: flex; gap: 20px; }
+        .footer-social a { color: var(--gray-400); text-decoration: none; font-size: 18px; transition: color 0.3s; }
+        .footer-social a:hover { color: white; }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: flex; }
+            .nav-links { display: none; }
+            .hero-title { font-size: 42px; }
+            .hero-description { font-size: 18px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .hero-buttons button { width: 100%; max-width: 300px; }
+            .stat-number { font-size: 36px; }
+            .section-title { font-size: 36px; }
+            .services-grid, .features-grid, .steps-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .cta-title { font-size: 36px; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .cta-buttons button { width: 100%; max-width: 300px; }
+            .footer-content { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo"><span class="logo-icon">🦫</span><span class="logo-text">FixNow</span></div>
+                <ul class="nav-links">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-funciona">Cómo Funciona</a></li>
+                    <li><a href="#precios">Precios</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contact" class="btn-primary-small">Comenzar</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="beaver-mascot fade-in">🦫</div>
+                <h1 class="hero-title fade-in">¿Qué Necesitas <span class="gradient-text">Reparar</span> Hoy?</h1>
+                <p class="hero-description fade-in-delay-1">Encuentra técnicos certificados cerca de ti en minutos. Rápido, confiable y profesional.</p>
+                <div class="search-container fade-in-delay-2">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Ej: Reparar laptop, arreglar lavadora, técnico de TV..." id="searchInput">
+                        <button class="search-btn" id="searchBtn">🔍 Buscar</button>
+                    </div>
+                </div>
+                <div class="hero-buttons fade-in-delay-3">
+                    <button class="btn-secondary btn-large">Soy Técnico</button>
+                </div>
+                <div class="hero-stats fade-in-delay-4">
+                    <div class="stat"><div class="stat-number">5,000+</div><div class="stat-label">Técnicos Activos</div></div>
+                    <div class="stat"><div class="stat-number">4.8★</div><div class="stat-label">Valoración</div></div>
+                    <div class="stat"><div class="stat-number">50K+</div><div class="stat-label">Servicios Realizados</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+            <div class="gradient-blob blob-3"></div>
+        </div>
+    </section>
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Servicios Disponibles</h2>
+                <p class="section-description">Encuentra expertos para cualquier reparación o servicio que necesites</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon">💻</div><h3 class="service-title">Computadores</h3><p class="service-description">Reparación de PC, laptops, formateo, limpieza, actualizaciones</p></div>
+                <div class="service-card"><div class="service-icon">📱</div><h3 class="service-title">Celulares & Tablets</h3><p class="service-description">Cambio de pantallas, baterías, software, desbloqueo</p></div>
+                <div class="service-card"><div class="service-icon">📺</div><h3 class="service-title">Televisores</h3><p class="service-description">Reparación de TVs, Smart TV, instalación, configuración</p></div>
+                <div class="service-card"><div class="service-icon">🔌</div><h3 class="service-title">Electrodomésticos</h3><p class="service-description">Lavadoras, neveras, microondas, estufas, secadoras</p></div>
+                <div class="service-card"><div class="service-icon">⚡</div><h3 class="service-title">Electricidad</h3><p class="service-description">Instalaciones eléctricas, reparaciones, mantenimiento</p></div>
+                <div class="service-card"><div class="service-icon">🚿</div><h3 class="service-title">Plomería</h3><p class="service-description">Reparación de tuberías, grifos, instalaciones sanitarias</p></div>
+                <div class="service-card"><div class="service-icon">❄️</div><h3 class="service-title">Refrigeración</h3><p class="service-description">Aire acondicionado, equipos de frío, mantenimiento</p></div>
+                <div class="service-card"><div class="service-icon">🔐</div><h3 class="service-title">Cerrajería</h3><p class="service-description">Apertura de puertas, cambio de chapas, duplicados</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Cómo Funciona?</h2>
+                <p class="section-description">En 3 simples pasos conectamos tu problema con la solución</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Describe tu Problema</h3>
+                    <p class="step-description">Cuéntanos qué necesitas reparar o qué servicio buscas. Adjunta fotos si es necesario.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Recibe Cotizaciones</h3>
+                    <p class="step-description">Técnicos certificados cerca de ti te enviarán sus mejores ofertas en minutos.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Elige y Listo</h3>
+                    <p class="step-description">Compara perfiles, precios y reseñas. Elige el técnico y agenda tu servicio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por Qué FixNow?</h2>
+                <p class="section-description">La plataforma más confiable para conectar con técnicos profesionales</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">✅</div><h3 class="feature-title">Técnicos Verificados</h3><p class="feature-description">Todos nuestros técnicos pasan por un proceso de verificación y certificación.</p></div>
+                <div class="feature-card"><div class="feature-icon">⚡</div><h3 class="feature-title">Respuesta Rápida</h3><p class="feature-description">Recibe múltiples cotizaciones en menos de 30 minutos.</p></div>
+                <div class="feature-card"><div class="feature-icon">💰</div><h3 class="feature-title">Mejor Precio</h3><p class="feature-description">Compara precios y elige la opción que mejor se ajuste a tu presupuesto.</p></div>
+                <div class="feature-card"><div class="feature-icon">🛡️</div><h3 class="feature-title">Garantía de Servicio</h3><p class="feature-description">Todos los servicios incluyen garantía y soporte post-reparación.</p></div>
+                <div class="feature-card"><div class="feature-icon">⭐</div><h3 class="feature-title">Reseñas Reales</h3><p class="feature-description">Lee opiniones verificadas de clientes anteriores antes de decidir.</p></div>
+                <div class="feature-card"><div class="feature-icon">📱</div><h3 class="feature-title">Seguimiento 24/7</h3><p class="feature-description">Rastrea tu servicio en tiempo real y comunícate directamente con el técnico.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="precios" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Planes para Técnicos</h2>
+                <p class="section-description">Únete a nuestra red y empieza a recibir solicitudes de servicio</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header"><h3 class="pricing-title">Básico</h3><div class="pricing-price"><span class="currency">$</span><span class="amount">0</span><span class="period">/mes</span></div></div>
+                    <ul class="pricing-features"><li>✓ Hasta 10 solicitudes/mes</li><li>✓ Perfil básico</li><li>✓ Comisión del 15%</li><li>✓ Soporte por email</li><li class="disabled">✗ Prioridad en búsquedas</li><li class="disabled">✗ Estadísticas avanzadas</li></ul>
+                    <button class="btn-secondary btn-large">Comenzar Gratis</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Más Popular</div>
+                    <div class="pricing-header"><h3 class="pricing-title">Pro</h3><div class="pricing-price"><span class="currency">$</span><span class="amount">29</span><span class="period">/mes</span></div></div>
+                    <ul class="pricing-features"><li>✓ Solicitudes ilimitadas</li><li>✓ Perfil destacado</li><li>✓ Comisión del 8%</li><li>✓ Soporte prioritario</li><li>✓ Prioridad en búsquedas</li><li>✓ Estadísticas avanzadas</li></ul>
+                    <button class="btn-primary btn-large">Suscribirse Ahora</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header"><h3 class="pricing-title">Empresarial</h3><div class="pricing-price"><span class="currency">$</span><span class="amount">99</span><span class="period">/mes</span></div></div>
+                    <ul class="pricing-features"><li>✓ Todo de Pro +</li><li>✓ Múltiples técnicos</li><li>✓ Comisión del 5%</li><li>✓ Gerente de cuenta</li><li>✓ API personalizada</li><li>✓ Facturación empresarial</li></ul>
+                    <button class="btn-secondary btn-large">Contactar Ventas</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Lo que Dicen Nuestros Usuarios</h2>
+                <p class="section-description">Miles de personas ya han encontrado solución a sus problemas</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Mi laptop dejó de encender y en menos de 1 hora tenía 5 cotizaciones. Elegí un técnico cercano y en 2 días ya estaba funcionando. ¡Excelente servicio!"</p>
+                    <div class="testimonial-author"><div class="author-avatar">MG</div><div class="author-info"><div class="author-name">María Gómez</div><div class="author-role">Cliente - Bogotá</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Como técnico independiente, FixNow me ha ayudado a triplicar mis clientes. La plataforma es fácil de usar y los pagos son seguros."</p>
+                    <div class="testimonial-author"><div class="author-avatar">CR</div><div class="author-info"><div class="author-name">Carlos Ruiz</div><div class="author-role">Técnico - Medellín</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Necesitaba reparar mi nevera urgente. En FixNow encontré un técnico certificado que vino el mismo día. ¡Súper recomendado!"</p>
+                    <div class="testimonial-author"><div class="author-avatar">AL</div><div class="author-info"><div class="author-name">Ana López</div><div class="author-role">Cliente - Cali</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para Solucionar tu Problema?</h2>
+                <p class="cta-description">Únete a miles de personas que ya confían en FixNow para sus reparaciones</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary btn-large">Buscar Técnico Ahora</button>
+                    <button class="btn-secondary-light btn-large">Registrarme como Técnico</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><span class="logo-icon">🦫</span><span class="logo-text">FixNow</span></div>
+                    <p class="footer-description">Conectamos técnicos expertos con personas que necesitan soluciones rápidas y confiables.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Para Clientes</h4>
+                    <ul class="footer-links"><li><a href="#servicios">Servicios</a></li><li><a href="#como-funciona">Cómo Funciona</a></li><li><a href="#">Buscar Técnico</a></li><li><a href="#">Preguntas Frecuentes</a></li></ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Para Técnicos</h4>
+                    <ul class="footer-links"><li><a href="#precios">Planes</a></li><li><a href="#">Registrarme</a></li><li><a href="#">Centro de Ayuda</a></li><li><a href="#">Recursos</a></li></ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Empresa</h4>
+                    <ul class="footer-links"><li><a href="#">Sobre Nosotros</a></li><li><a href="#">Blog</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Términos</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FixNow. Todos los derechos reservados.</p>
+                <div class="footer-social"><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a></div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                mobileMenuBtn.classList.toggle('active');
+            });
+        }
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const targetPosition = target.offsetTop - 80;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                        mobileMenuBtn.classList.remove('active');
+                    }
+                }
+            });
+        });
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
+            }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        const cards = document.querySelectorAll('.service-card, .feature-card, .pricing-card, .testimonial-card, .step-card');
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-secondary-light, .btn-primary-small').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;position:absolute;border-radius:50%;background:rgba(255,255,255,0.5);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none`;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+                console.log('Clicked:', this.textContent.trim());
+            });
+        });
+        const currentYear = new Date().getFullYear();
+        const footerText = document.querySelector('.footer-bottom p');
+        if (footerText) footerText.textContent = `© ${currentYear} FixNow. Todos los derechos reservados.`;
+        window.addEventListener('load', () => window.scrollTo(0, 0));
+        
+        // Búsqueda
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                console.log('Buscando:', query);
+                alert(`🦫 Buscando técnicos para: "${query}"\n\nEn una app real, aquí mostrarías resultados de técnicos disponibles.`);
+            } else {
+                searchInput.focus();
+            }
+        }
+        
+        if (searchBtn) searchBtn.addEventListener('click', performSearch);
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+        
+        console.log('%c╔═══════════════════════════════════════╗\n║                                       ║\n║         🦫 FixNow Platform            ║\n║                                       ║\n║  Conectando Expertos con Soluciones   ║\n║                                       ║\n╚═══════════════════════════════════════╝', 'color: #1e40af; font-weight: bold; font-size: 12px;');
+    </script>
+</body>
+</html>
+

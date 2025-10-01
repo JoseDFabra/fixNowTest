@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página no encontrada - FixNow">
+    <title>404 - Página no encontrada | FixNow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e40af; --primary-dark: #1e3a8a; --secondary: #0ea5e9;
+            --accent: #f97316; --danger: #ef4444;
+            --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+            --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .error-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .logo-icon { font-size: 36px; }
+        .error-code {
+            font-size: 180px;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .error-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+        .error-description {
+            font-size: 22px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+        .error-illustration {
+            margin-bottom: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .error-illustration svg {
+            width: 300px;
+            height: 300px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));
+        }
+        .error-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,255,255,0.3);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+        .error-suggestions {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeIn 1s ease-out 0.9s backwards;
+        }
+        .suggestions-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .suggestions-list {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+        }
+        .suggestions-list li {
+            padding: 12px 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            position: relative;
+            padding-left: 30px;
+        }
+        .suggestions-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .gradient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            top: -200px;
+            left: -200px;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -7s;
+        }
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #14b8a6, #10b981);
+            top: 50%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            .error-code { font-size: 120px; }
+            .error-title { font-size: 32px; }
+            .error-description { font-size: 18px; }
+            .error-illustration svg { width: 200px; height: 200px; }
+            .error-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            .error-suggestions { padding: 30px 20px; }
+        }
+        @media (max-width: 480px) {
+            .error-code { font-size: 80px; }
+            .error-title { font-size: 24px; }
+            .logo { font-size: 24px; }
+            .logo-icon { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <div class="error-container">
+        <div class="logo">
+            <span class="logo-icon">🔧</span>
+            <span class="logo-text">FixNow</span>
+        </div>
+
+        <div class="error-illustration">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Documento roto -->
+                <path d="M100 50 L300 50 L300 250 L100 250 Z" fill="white" opacity="0.9"/>
+                <path d="M100 50 L300 50 L200 150 L100 50" fill="#e5e7eb"/>
+                <path d="M200 150 L300 250 L100 250 L200 150" fill="#f3f4f6"/>
+                <!-- Líneas de texto -->
+                <line x1="130" y1="80" x2="270" y2="80" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>
+                <line x1="130" y1="100" x2="250" y2="100" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>
+                <line x1="130" y1="120" x2="270" y2="120" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>
+                <!-- Signo de exclamación -->
+                <circle cx="200" cy="180" r="50" fill="#ef4444" opacity="0.9"/>
+                <line x1="200" y1="160" x2="200" y2="185" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="200" cy="200" r="4" fill="white"/>
+            </svg>
+        </div>
+
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">¡Ups! Página no encontrada</h2>
+        <p class="error-description">
+            Parece que esta página decidió tomarse unas vacaciones sin avisar. 
+            No te preocupes, podemos ayudarte a encontrar lo que buscas.
+        </p>
+
+        <div class="error-buttons">
+            <a href="index.html" class="btn btn-primary" id="homeBtn">
+                🏠 Volver al Inicio
+            </a>
+            <button class="btn btn-secondary" id="backBtn">
+                ← Página Anterior
+            </button>
+        </div>
+
+        <div class="error-suggestions">
+            <h3 class="suggestions-title">Cosas que puedes intentar:</h3>
+            <ul class="suggestions-list">
+                <li>Verifica que la URL esté escrita correctamente</li>
+                <li>Vuelve a la página principal y navega desde ahí</li>
+                <li>Usa el botón de búsqueda para encontrar lo que necesitas</li>
+                <li>Contacta con nuestro equipo si el problema persiste</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Botón volver atrás
+        const backBtn = document.getElementById('backBtn');
+        if (backBtn) {
+            backBtn.addEventListener('click', function() {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+
+        // Efecto ripple en botones
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Log para debug
+        console.log('%c⚠️ Error 404 - Página no encontrada', 'color: #ef4444; font-weight: bold; font-size: 16px;');
+        console.log('URL solicitada:', window.location.href);
+        console.log('Referrer:', document.referrer || 'Acceso directo');
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'rainbow 2s linear infinite';
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes rainbow {
+                        0% { filter: hue-rotate(0deg); }
+                        100% { filter: hue-rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+                console.log('🎮 ¡Código Konami activado! 🌈');
+            }
+        });
+
+        // Animación del SVG
+        const svg = document.querySelector('.error-illustration svg');
+        if (svg) {
+            svg.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            svg.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        }
+
+        // Mensaje en consola con estilo
+        setTimeout(() => {
+            console.log(`
+%c╔═══════════════════════════════════════╗
+║                                       ║
+║      😕 Error 404 - FixNow            ║
+║                                       ║
+║   Parece que te perdiste un poco      ║
+║                                       ║
+╚═══════════════════════════════════════╝
+            `, 'color: #1e40af; font-weight: bold; font-size: 12px;');
+        }, 1000);
+    </script>
+</body>
+</html>
+
